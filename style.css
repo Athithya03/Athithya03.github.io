@@ -1,0 +1,402 @@
+/* =========================================
+   Base Styles & Resets
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #09040F; /* Midnight Plum */
+    color: #F8F9FA;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.relative-z {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+   Typography
+   ========================================= */
+h1 {
+    font-size: clamp(2.5rem, 5vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin-bottom: 0;
+    background: linear-gradient(135deg, #FFF 0%, #9D4EDD 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+}
+
+h2.section-title {
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+h3.sub-section-title {
+    font-size: 2rem;
+    color: #E0C3FC;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+p.section-desc {
+    color: #A992C8;
+    font-size: 1.2rem;
+    margin-bottom: 4rem;
+}
+
+/* =========================================
+   Hero Section & Stickers
+   ========================================= */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 0 2rem;
+    background: radial-gradient(circle at center, #170B26 0%, #09040F 70%);
+}
+
+.hero-content .name-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sticker {
+    width: clamp(50px, 7vw, 90px);
+    height: clamp(50px, 7vw, 90px);
+    opacity: 0.95;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.sticker-professional {
+    transform: rotate(-10deg);
+    filter: drop-shadow(0 0 15px rgba(157, 78, 221, 0.4));
+}
+
+.sticker-traditional {
+    transform: rotate(10deg);
+    filter: drop-shadow(0 0 15px rgba(208, 173, 55, 0.3));
+}
+
+.sticker:hover {
+    transform: rotate(0deg) scale(1.1);
+    opacity: 1;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #E0C3FC;
+    font-weight: 300;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    font-size: 0.9rem;
+    color: #9D4EDD;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(10px); }
+}
+
+/* =========================================
+   Sections, Cards, and Media Wrapping
+   ========================================= */
+.section {
+    padding: 10rem 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background-color: #170B26;
+    border-radius: 24px;
+    overflow: hidden; /* Crucial for "wrapping" the image within the rounded card */
+    border: 1px solid rgba(157, 78, 221, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column; /* Stack media on top of text by default */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(157, 78, 221, 0.15);
+}
+
+/* THE MAGIC RULE: Unified styling for any container holding a screenshot/image */
+.media-wrap {
+    width: 100%;
+    height: 250px; /* Base height for project cards */
+    overflow: hidden;
+    position: relative;
+    background-color: #1F1033; /* Sub subtle background while image loads */
+}
+
+/* Ensure images within a media-wrap container act like "background-size: cover" */
+.media-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes the screenshot wrap/fill the space without distortion */
+    object-position: center top; /* Optional: adjust if you prefer center-center */
+    transition: transform 0.6s ease;
+}
+
+.card:hover .media-wrap img {
+    transform: scale(1.05); /* Subtle zoom on hover */
+}
+
+.card-content {
+    padding: 2.5rem;
+    flex-grow: 1; /* Pushes content down equally */
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: #E0C3FC;
+}
+
+.card-content p {
+    color: #A992C8;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Research Specific Card Styling (Desktop) --- */
+@media (min-width: 900px) {
+    .research-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .featured-card {
+        flex-direction: row; /* Side-by-side layout on desktop */
+        align-items: stretch;
+    }
+
+    .featured-card .media-wrap {
+        width: 50%; /* Image takes left half */
+        height: auto; /* Adapts to text content height */
+        min-height: 350px;
+    }
+
+    .featured-card .card-content {
+        width: 50%; /* Text takes right half */
+        padding: 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+.conference-tag {
+    display: inline-block;
+    background-color: rgba(157, 78, 221, 0.15);
+    color: #E0C3FC;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(157, 78, 221, 0.3);
+}
+
+.github-link {
+    display: inline-block;
+    margin-top: auto; /* Pushes link to the bottom of card content */
+    color: #9D4EDD;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding-top: 1rem;
+}
+
+.github-link:hover {
+    color: #E0C3FC;
+    transform: translateX(5px);
+}
+
+/* =========================================
+   Music Section
+   ========================================= */
+.music-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 130%; 
+    background-color: #09040F;
+    background-image: radial-gradient(#170B26 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 1;
+}
+
+.music-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.text-block h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #E0C3FC;
+}
+
+.text-block p {
+    font-size: 1.1rem;
+    color: #A992C8;
+}
+
+/* Reusing .media-wrap logic for the music section placeholder */
+.media-container.media-wrap {
+    height: auto; /* Height defined by aspect ratio rule below */
+    aspect-ratio: 5/5.5; /* Standard widescreen video ratio */
+    border-radius: 24px;
+    border: 1px solid rgba(208, 173, 55, 0.3); /* Subtle gold border */
+    box-shadow: 0 0 60px rgba(157, 78, 221, 0.1);
+    cursor: pointer; /* Implies it's clickable (for a future video light-box) */
+}
+
+/* Adjust the music image object-fit slightly for dramatic feel */
+.media-container img {
+    object-position: center center;
+    filter: brightness(0.9);
+}
+
+/* Placeholder Play Icon Overlay */
+.play-icon-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(23, 11, 38, 0.7);
+    color: #D0AD37; /* Goldish play button */
+    font-size: 2rem;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(208, 173, 55, 0.5);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.media-container:hover .play-icon-placeholder {
+    background-color: rgba(157, 78, 221, 0.8);
+    color: white;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+
+/* =========================================
+   Footer & Responsiveness
+   ========================================= */
+.footer {
+    text-align: center;
+    padding: 8rem 2rem;
+    background-color: #050208;
+}
+
+.footer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer p {
+    color: #A992C8;
+    margin-bottom: 3.5rem;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap; /* Stack buttons on very small screens */
+}
+
+.btn {
+    text-decoration: none;
+    color: #FFF;
+    background-color: rgba(157, 78, 221, 0.1);
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    border: 1px solid rgba(157, 78, 221, 0.4);
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #9D4EDD;
+    border-color: #9D4EDD;
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+}
+
+/* Specific responsiveness tweaks */
+@media (max-width: 900px) {
+    /* Stack music section text/image */
+    .music-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Stack hero name/stickers vertically on mobile */
+    .hero-content .name-wrapper {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2.5rem; /* Smaller h1 for small mobile screens */
+    }
+
+    /* Reduce spacing for sections on mobile */
+    .section {
+        padding: 6rem 0;
+    }
+}
